@@ -437,9 +437,9 @@ function Login({ settings }) {
         {settings?.logoUrl ? (
           <img src={settings.logoUrl} alt="Logo" className="w-16 h-16 rounded-2xl object-cover mx-auto mb-3" />
         ) : (
-          <div style={{ ...fontDisplay, fontSize: "2.6rem", color: C.lime, textAlign: "center" }}>{settings?.nome || "FERRO"}</div>
+          <div style={{ ...fontDisplay, fontSize: "2.6rem", color: C.lime, textAlign: "center" }}>{settings?.nome || "SISTEMA"}</div>
         )}
-        {settings?.logoUrl && <div style={{ ...fontDisplay, fontSize: "1.8rem", color: C.lime, textAlign: "center" }}>{settings?.nome || "FERRO"}</div>}
+        {settings?.logoUrl && <div style={{ ...fontDisplay, fontSize: "1.8rem", color: C.lime, textAlign: "center" }}>{settings?.nome || "SISTEMA"}</div>}
         <div className="text-sm text-center mb-8" style={{ color: "#9A9A9E" }}>gestão da academia</div>
         <form onSubmit={submit} className="flex flex-col gap-3 p-6 rounded-2xl" style={{ background: C.sidebarSoft, border: `1px solid ${C.sidebarLine}` }}>
           <input required type="email" placeholder="e-mail" value={email} onChange={(e) => setEmail(e.target.value)} className="rounded-lg px-3 py-2 text-sm" style={{ background: "#1C1D21", color: "#fff", border: `1px solid ${C.sidebarLine}` }} />
@@ -479,7 +479,7 @@ function StaffApp() {
   const [classes, setClasses] = useState([]);
 
   useEffect(() => {
-    fetchSettings().then(setSettings).catch(() => setSettings({ nome: "FERRO", telefone: "", endereco: "", email: "", logoUrl: "" }));
+    fetchSettings().then(setSettings).catch(() => setSettings({ nome: "SISTEMA", telefone: "", endereco: "", email: "", logoUrl: "" }));
   }, []);
 
   useEffect(() => {
@@ -1316,7 +1316,7 @@ function Configuracoes({ settings, onSave, currentUserId }) {
             <img src={logoUrl} alt="Logo" className="w-16 h-16 rounded-xl object-cover" style={{ border: `1px solid ${C.border}` }} />
           ) : (
             <div className="w-16 h-16 rounded-xl flex items-center justify-center" style={{ background: C.sidebar, color: C.lime, ...fontDisplay, fontSize: "1.4rem" }}>
-              {(form.nome || "FERRO").slice(0, 2).toUpperCase()}
+              {(form.nome || "SISTEMA").slice(0, 2).toUpperCase()}
             </div>
           )}
           <div>
@@ -1395,7 +1395,7 @@ function AccessBlocked({ role, settings }) {
   return (
     <div className="min-h-screen w-full flex items-center justify-center px-6" style={{ background: C.bg, fontFamily: "Inter, sans-serif" }}>
       <div className="text-center max-w-sm">
-        <div style={{ ...fontDisplay, fontSize: "1.8rem" }}>{settings?.nome || "FERRO"}</div>
+        <div style={{ ...fontDisplay, fontSize: "1.8rem" }}>{settings?.nome || "SISTEMA"}</div>
         <div className="font-semibold mt-4 mb-2">{role === "pendente" ? "Conta aguardando aprovação" : "Acesso bloqueado"}</div>
         <div className="text-sm mb-6" style={{ color: C.inkSoft }}>
           {role === "pendente"
